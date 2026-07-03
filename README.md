@@ -1,13 +1,14 @@
 <div align="center">
 
-# 🧠 AI Face Mesh - Real-Time Face Analysis System
+# 🚗 AI Driver Drowsiness Detection System
 
-### 🚀 Real-Time Computer Vision Project using Python, OpenCV & MediaPipe
+### 🚀 Real-Time Driver Monitoring using Python, OpenCV & MediaPipe
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
 ![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-green?logo=opencv)
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Mesh-orange)
 ![NumPy](https://img.shields.io/badge/NumPy-Numerical-blue)
+![Pygame](https://img.shields.io/badge/Pygame-Alarm-red)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 </div>
@@ -16,28 +17,29 @@
 
 # 📖 Overview
 
-AI Face Mesh is a **real-time face analysis system** that uses **MediaPipe Face Mesh** and **OpenCV** to detect facial landmarks from a webcam. The application performs multiple facial analysis tasks such as eye tracking, blink detection, mouth state detection, head pose estimation, and screenshot capture.
+AI Driver Drowsiness Detection System is a **real-time computer vision application** that monitors a driver's face using **MediaPipe Face Mesh** and **OpenCV**. The system detects eye closure, blink count, mouth status, head pose, and prolonged eye closure to identify signs of drowsiness. When fatigue is detected, an alarm is triggered to alert the driver.
 
-This project demonstrates practical **Computer Vision**, **AI**, and **Human-Computer Interaction (HCI)** concepts and is suitable for resumes, hackathons, and portfolios.
+This project demonstrates practical applications of **Artificial Intelligence**, **Computer Vision**, and **Driver Safety Systems**, making it an excellent portfolio and resume project.
 
 ---
 
 # ✨ Features
 
 - 👤 Real-Time Face Mesh Detection
-- 👁 Eye Tracking
-- 👀 Eye Open / Closed Detection
-- 🔁 Blink Detection & Counter
-- 😮 Mouth Open / Closed Detection
-- 🧠 Head Pose Estimation
+- 👁 Eye Open / Closed Detection
+- 👀 Blink Counter
+- 😴 Driver Drowsiness Detection
+- 🔊 Alarm Alert System
+- 👄 Mouth Open / Closed Detection
+- 🧭 Head Pose Estimation
   - ⬅️ Left
   - ➡️ Right
   - ⬆️ Up
   - ⬇️ Down
   - 🙂 Forward
 - 📸 Screenshot Capture (Press **S**)
-- ⚡ FPS Counter
-- 🎥 Live Webcam Processing
+- ⚡ Live FPS Counter
+- 🎥 Real-Time Webcam Processing
 
 ---
 
@@ -49,6 +51,7 @@ This project demonstrates practical **Computer Vision**, **AI**, and **Human-Com
 | Computer Vision | OpenCV |
 | AI Framework | MediaPipe Face Mesh |
 | Numerical Computing | NumPy |
+| Alarm System | Pygame |
 | Webcam Processing | OpenCV VideoCapture |
 | Development Environment | VS Code |
 
@@ -57,19 +60,21 @@ This project demonstrates practical **Computer Vision**, **AI**, and **Human-Com
 # 📂 Project Structure
 
 ```text
-Face-Mesh-Project/
+AI-Driver-Drowsiness-Detection-System/
 │
 ├── screenshots/
-│   ├── facemesh.png
-│   ├── eyes_mouth_closed.png
-│   ├── head_left.png
-│   └── head_right.png
+│   ├── driver_alert.png
+│   ├── driver_drowsy.png
+│   ├── head_pose.png
+│   └── blink_detection.png
 │
+├── alarm.wav
 ├── constants.py
 ├── utils.py
 ├── main.py
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ---
@@ -78,22 +83,27 @@ Face-Mesh-Project/
 
 <div align="center">
 
-### Face Mesh Detection
+### Driver Monitoring Dashboard
 
-<img src="screenshots/facemesh.png" width="700">
+<img src="screenshots/driver_alert.png" width="700">
 
 <br><br>
 
-### Eyes & Mouth Detection
+### Driver Drowsiness Detection
 
-<img src="screenshots/eyes_mouth_closed.png" width="700">
+<img src="screenshots/driver_drowsy.png" width="700">
 
 <br><br>
 
 ### Head Pose Estimation
 
-<img src="screenshots/head_left.png" width="48%">
-<img src="screenshots/head_right.png" width="48%">
+<img src="screenshots/head_pose.png" width="700">
+
+<br><br>
+
+### Blink Detection
+
+<img src="screenshots/blink_detection.png" width="700">
 
 </div>
 
@@ -113,13 +123,13 @@ Face-Mesh-Project/
 ### Clone Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Face-Mesh-Project.git
+git clone https://github.com/YOUR_USERNAME/AI-Driver-Drowsiness-Detection-System.git
 ```
 
 ### Open Project
 
 ```bash
-cd Face-Mesh-Project
+cd AI-Driver-Drowsiness-Detection-System
 ```
 
 ### Install Dependencies
@@ -142,18 +152,32 @@ python main.py
 opencv-python
 mediapipe
 numpy
+pygame
 ```
+
+---
+
+# 🌍 Real-World Applications
+
+- 🚗 Driver Monitoring Systems (DMS)
+- 🚘 Smart Vehicle Safety
+- 🚕 Taxi & Cab Monitoring
+- 🚌 Public Transport Safety
+- 🚛 Fleet Management Systems
+- 🏥 Fatigue Monitoring Research
+- 🎥 AI Surveillance Systems
+- ♿ Human-Computer Interaction
 
 ---
 
 # 💡 Future Improvements
 
-- 😊 Emotion Detection
-- ✋ Hand Gesture Recognition
-- ⌨️ Virtual Keyboard
-- 🎥 Video Recording
-- 🎯 Face Recognition Attendance System
-- 😴 Drowsiness Detection
+- 😊 Yawning Detection
+- 👥 Multi-Face Detection
+- 📱 Mobile Notifications
+- ☁️ Cloud Event Logging
+- 📊 Driver Analytics Dashboard
+- 🤖 AI Fatigue Prediction using Machine Learning
 
 ---
 
@@ -162,9 +186,11 @@ numpy
 - Real-Time Computer Vision
 - Face Landmark Detection
 - MediaPipe Face Mesh
+- Head Pose Estimation
+- Blink Detection
+- Driver Fatigue Monitoring
 - OpenCV Video Processing
-- Human-Computer Interaction
-- AI-based Webcam Applications
+- AI-Based Safety Applications
 
 ---
 
@@ -172,9 +198,10 @@ numpy
 
 **Vangmayi Karri**
 
-B.Tech – Computer Science Engineering & DataScience, Pragati Engineering College
+B.Tech – Computer Scienc Engineering & DataScience  
+Pragati Engineering College
 
-Interested in AI, Computer Vision, Python, and Web Development.
+💻 Python | AI | Computer Vision | OpenCV | MediaPipe
 
 ---
 

@@ -7,6 +7,10 @@ import mediapipe as mp
 import time
 import os
 import numpy as np
+import pygame
+
+pygame.mixer.init()
+pygame.mixer.music.load("alarm.wav")
 
 # MediaPipe Face Mesh
 mp_face_mesh = mp.solutions.face_mesh
@@ -39,6 +43,18 @@ pTime = time.time()
 blink_count = 0
 blink_detected = False
 
+eye_closed_start = None
+driver_status = "ALERT"
+
+# Default values (VERY IMPORTANT)
+head_pose = "NO FACE"
+mouth_status = "CLOSED"
+eye_status = "OPEN"
+
+mouth_open_start = None
+yawn_status = "NO"
+
+
 while True:
 
     success, frame = cap.read()
@@ -52,7 +68,7 @@ while True:
 
     results = face_mesh.process(rgb)
 
-    eye_status = "OPEN"
+    
 
     if results.multi_face_landmarks:
 
@@ -136,6 +152,20 @@ while True:
             face_landmarks,
             frame
         )
+            eye_distance = (left_eye_distance + right_eye_distance) / 2
+            
+            BLINK_THRESHOLD = 7
+
+            if eye_distance < BLINK_THRESHOLD:
+                eye_status = "CLOSED"
+
+                if not blink_detected:
+                    blink_count += 1
+                    blink_detected = True
+
+            else:
+                eye_status = "OPEN"
+                blink_detected = False
             mouth_distance = find_distance(
             UPPER_LIP,
             LOWER_LIP,
@@ -147,23 +177,48 @@ while True:
             
             if mouth_distance > 12:
                 mouth_status = "OPEN"
+
+                if mouth_open_start is None:
+                    mouth_open_start = time.time()
+
+                mouth_open_time = time.time() - mouth_open_start
+
+                if mouth_open_time >= 2:
+                    yawn_status = "YES"
+
             else:
                 mouth_status = "CLOSED"
+                mouth_open_start = None
+                yawn_status = "NO"
             eye_distance = (left_eye_distance + right_eye_distance) / 2
             # Blink Logic
-            if eye_distance < 6:
+            
+            THRESHOLD = 7   # Adjust if needed
 
-                eye_status = "CLOSED"
+            if eye_distance > THRESHOLD:
+                eye_status = "OPEN"
+                eye_closed_start = None
+                driver_status = "ALERT"
 
-                if not blink_detected:
-                    blink_count += 1
-                    blink_detected = True
+    # Stop alarm when eyes are open
+                pygame.mixer.music.stop()
 
             else:
+                eye_status = "CLOSED"
 
-                eye_status = "OPEN"
-                blink_detected = False
+                if eye_closed_start is None:
+                    eye_closed_start = time.time()
 
+                closed_time = time.time() - eye_closed_start
+
+                if closed_time >= 2:
+                    driver_status = "DROWSY"
+                    filename = f"screenshots/drowsy_{int(time.time())}.png"
+                    cv2.imwrite(filename, frame)
+
+        # Play alarm only once
+                    if not pygame.mixer.music.get_busy():
+                        pygame.mixer.music.play(-1)
             cv2.putText(
                 frame,
                 f"Mouth : {mouth_status}",
@@ -201,6 +256,36 @@ while True:
         2
     )
 
+    closed_time_display = 0
+
+    if eye_closed_start is not None:
+        closed_time_display = round(time.time() - eye_closed_start, 1)
+
+    cv2.putText(
+    frame,
+    f"Eyes Closed : {closed_time_display}s",
+    (20, 240),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    0.8,
+    (0,255,255),
+    2
+)
+    
+    color = (0,255,0)
+
+    if driver_status == "DROWSY":
+        color = (0,0,255)
+
+    cv2.putText(
+    frame,
+    f"Driver : {driver_status}",
+    (20,280),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    0.8,
+    color,
+    2
+)
+
     cv2.putText(
         frame,
         f"Blinks : {blink_count}",
@@ -220,6 +305,15 @@ while True:
     (0, 255, 255),
     2
 )
+    cv2.putText(
+    frame,
+    f"Yawn : {yawn_status}",
+    (20,320),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    0.8,
+    (0,165,255),
+    2
+)
 
     key = cv2.waitKey(1) & 0xFF
 
@@ -230,9 +324,9 @@ while True:
 
         print("Screenshot Saved:", filename)
 
-    cv2.imshow("Face Mesh Project", frame)
+    cv2.imshow("AI Driver Drowsiness Detection System", frame)
 
-    if cv2.waitKey(1) & 0xFF == ord("q"):
+    if key == ord("q"):
         break
 
 cap.release()
